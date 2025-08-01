@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyMasjid Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #1e88e5;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-around;
+      background: #0d47a1;
+      color: white;
+      padding: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 16px;
+    }
+
+    section {
+      padding: 15px;
+      display: none;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 10px 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .event-btn, .save-btn {
+      background: #1e88e5;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+
+    .fav-btn {
+      float: right;
+      background: #ffb300;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    .time {
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2>🕌 MyMasjid Hub</h2>
+    <p>Stay connected with your local Masjid</p>
+  </header>
+
+  <nav>
+    <button onclick="showTab('prayer')">Namaz Times</button>
+    <button onclick="showTab('masjids')">Masjids</button>
+    <button onclick="showTab('events')">Events</button>
+    <button onclick="showTab('announcements')">News</button>
+  </nav>
+
+  <!-- Prayer Times -->
+  <section id="prayer" class="active">
+    <h3>🕋 Prayer Times</h3>
+    <div class="card">
+      <p class="time">Fajr: 4:30 AM</p>
+      <p class="time">Dhuhr: 12:45 PM</p>
+      <p class="time">Asr: 4:15 PM</p>
+      <p class="time">Maghrib: 6:50 PM</p>
+      <p class="time">Isha: 8:05 PM</p>
+      <p>Jummah: 1:30 PM</p>
+      <button class="save-btn" onclick="alert('Azan Alert set!')">🔔 Set Azan Alerts</button>
+    </div>
+  </section>
+
+  <!-- Masjid Directory -->
+  <section id="masjids">
+    <h3>📍 Masjid Directory</h3>
+    <input type="text" placeholder="Search Masjid..." onkeyup="searchMasjid(this.value)">
+    <div id="masjidList"></div>
+  </section>
+
+  <!-- Events -->
+  <section id="events">
+    <h3>📅 Upcoming Events</h3>
+    <div class="card">
+      <p><strong>Lecture:</strong> Tafseer of Surah Yaseen</p>
+      <p><strong>Date:</strong> Aug 5, 2025 - 6:00 PM</p>
+      <button class="event-btn" onclick="alert('RSVP sent!')">✅ RSVP</button>
+    </div>
+    <div class="card">
+      <p><strong>Fundraiser:</strong> Masjid Roof Repair</p>
+      <p><strong>Date:</strong> Aug 10, 2025 - After Isha</p>
+      <button class="event-btn">✅ RSVP</button>
+    </div>
+  </section>
+
+  <!-- Announcements -->
+  <section id="announcements">
+    <h3>📢 Masjid Announcements</h3>
+    <div class="card">
+      <p><strong>🌙 Ramadan Iftar:</strong> Starts from March 10, 2026</p>
+    </div>
+    <div class="card">
+      <p><strong>🧹 Masjid Clean-up Drive:</strong> This Saturday after Asr</p>
+    </div>
+  </section>
+
+  <script>
+    const masjids = [
+      { name: "Jama Masjid Sangli", address: "Burud Galli", contact: "1234567890" },
+      { name: "Noor Masjid Miraj", address: "Station Rd", contact: "9876543210" },
+    ];
+
+    function showTab(tabId) {
+      document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+    }
+
+    function searchMasjid(query) {
+      const list = masjids.filter(m => m.name.toLowerCase().includes(query.toLowerCase()));
+      document.getElementById("masjidList").innerHTML = list.map(m => `
+        <div class="card">
+          <strong>${m.name}</strong><br>
+          📍 ${m.address}<br>
+          📞 ${m.contact}
+          <button class="fav-btn" onclick="alert('Added to favorites')">⭐</button>
+        </div>
+      `).join('');
+    }
+
+    window.onload = () => {
+      searchMasjid('');
+    };
+  </script>
+
+</body>
+</html> 
